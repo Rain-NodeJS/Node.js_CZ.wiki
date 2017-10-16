@@ -1,5 +1,3 @@
-# Express框架 基本介绍
-
 ## 视频简介
 
 Express框架是后台的Node框架，所以和jQuery、zepto、yui、bootstrap都不一个东西。
