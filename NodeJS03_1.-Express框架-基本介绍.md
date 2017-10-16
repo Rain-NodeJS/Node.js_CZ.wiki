@@ -1,10 +1,29 @@
+* Express 入门 
+  * 安装
+  * 简单应用
+
+* Express 路由 
+	* 	路由路径可以是字符串, 字符串模式或者正则表达式
+	*  路由句柄可以为请求处理提供多个回调函数, 其行为**类似中间件**
+	*  涉及的API: request.params, response.send()
+	*  http://www.expressjs.com.cn/starter/basic-routing.html
+	*  http://www.expressjs.com.cn/guide/routing.html
+* Express 静态文件
+	* http://www.expressjs.com.cn/starter/static-files.html	
+
+* Express 模板引擎
+	* http://www.expressjs.com.cn/guide/using-template-engines.html
+
+> 注意: 可以通过官网文档学习以上内容, 挺详细的.
+
+***
+
 ## 视频简介
 
 Express框架是后台的Node框架，所以和jQuery、zepto、yui、bootstrap都不一个东西。
 Express在后台的受欢迎的程度，和jQuery一样，就是企业的事实上的标准。
 
 
-***
 
 
 ● 原生Node开发，会发现有很多问题。比如：
@@ -24,9 +43,20 @@ Express在后台的受欢迎的程度，和jQuery一样，就是企业的事实�
 
 
 整体感知，Express框架。
+
 安装Express框架，就是使用npm的命令。
 
+```
+npm init (一定要先创建package.json文件, 测试时手动创建的文件 --save的时候并没有自动添加依赖项)
+npm install --save express
+```
+
 --save参数，表示自动修改package.json文件，自动添加依赖项。
+
+
+***
+
+Express有着经验的路由能力, 正则提取数据能力足够一般工作使用;
 
 路由能力：
 
@@ -59,6 +89,7 @@ app.listen(3000);
 
 
 
+Express中静态文件处理很简单.
 
 静态文件伺服能力：
 
@@ -66,5 +97,7 @@ app.listen(3000);
 app.use(express.static("./public"));
 ```
 
+
+Express与模板引擎的配合, 直观清晰.
 
 模板引擎：
