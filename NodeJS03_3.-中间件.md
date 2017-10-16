@@ -84,7 +84,7 @@ app.get("/:username/:id",function(req,res){
 });
 ```
 
-**解决方法2： **
+**解决方法2:**
 
 ```js
 
