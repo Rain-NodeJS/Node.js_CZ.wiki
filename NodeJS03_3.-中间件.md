@@ -135,24 +135,21 @@ app.use(function(req,res,next){
 > app.use()就给了我们增加一些特定功能的便利场所。
 实际上app.use()的东西，基本上都从第三方能得到。
 
+```js
+// 静态资源服务器, 解决了MIME类型的问题
+app.use(express.static('/public')); // 通常情况下, use放在get前面, 这样可以避免 get中的路径和use中的路径发生冲突.
+app.get('/images', function (req, res) {
+    // 在public路径下, 有一个images
+    // 如果use 在 get下面, 那么就会匹配get中的路径, 而不会匹配到use的public下的images了
+});
 
-> 大多数情况下，渲染内容用`res.render()`，将会根据views中的模板文件进行渲染。如果不想使用views文件夹，想自己设置文件夹名字，那么
-```js app.set("views","aaaa");```
+app.get('/admin', function (req, res) {
+  res.send('管理员');
+});
 
->  如果想写一个快速测试页，当然可以使用res.send()。这个函数将根据内容，自动帮我们设置了Content-Type头部和200状态码。send()只能用一次，和end一样。和end不一样在哪里？能够自动设置MIME类型。
+```
 
->  如果想使用不同的状态码，可以：
-```js	res.status(404).send('Sorry, we cannot find that!');```
-
-> 如果想使用不同的Content-Type，可以：
-```js	res.set('Content-Type', 'text/html');```
-
-
-
-
-
-
-
+> 要特别注意处理路径时的顺序, 越详细的写在前面, 抽象的写在后面.
 
 
 
