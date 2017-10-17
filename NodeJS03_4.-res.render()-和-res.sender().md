@@ -70,7 +70,7 @@ res.send(new Buffer('<p>some html</p>'));
 ```js res.send('<p>some html</p>');```
 
 #### Array or Object
-当参数是一个Array 或 Object 时, Express用JSON表示响应。
+当参数是一个Array 或 Object 时, Express用JSON表示响应。响应头中就不存在Content-Type类型了.
 
 ```js
 res.send({ user: 'tobi' });
