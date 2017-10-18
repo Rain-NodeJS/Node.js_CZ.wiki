@@ -7,4 +7,4 @@
 
 ## NodeJS04_数据库
 1. [传统数据库技术](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_传统数据库技术)
-2. [NoSQL](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_NoSQL)
+2. [NoSQL](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_2.-NoSQL)
