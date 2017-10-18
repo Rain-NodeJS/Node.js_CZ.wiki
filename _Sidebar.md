@@ -6,5 +6,5 @@
 5. [GET请求 和 POST请求](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS03_5.-get请求-和-post请求)
 
 ## NodeJS04_数据库
-1. [NodeJS04_传统数据库技术](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_传统数据库技术)
-2. [NodeJS04_NoSQL](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_NoSQL)
+1. [传统数据库技术](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_传统数据库技术)
+2. [NoSQL](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_NoSQL)
