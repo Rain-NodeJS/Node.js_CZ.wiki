@@ -5,7 +5,13 @@
 
 [MongoDB官网教程](https://docs.mongodb.com/getting-started/shell/tutorial/install-mongodb-on-os-x/)
 
-``` java
+> 使用Homebrew安装
+
+```js
+Rain-Pro:~ rain$ brew install mongodb
+```
+
+``` js
 Rain-Pro:~ rain$ brew install mongodb 安装命令
 ==> Installing dependencies for mongodb: openssl
 ==> Installing mongodb dependency: openssl
@@ -59,17 +65,95 @@ Rain-Pro:~ rain$
 
 ## 运行MongoDB
 
+> 1. 创建默认目录(在系统的根目录下)
+
+```js
+Rain-Pro:Desktop rain$ sudo mkdir -p /data/db 
+```
+
+> 2. 更改目录权限
+```
+Rain-Pro:Desktop rain$ sudo chown -R `id -u` /data/db 
+```
+
+> 3. 运行MongoDB(使用默认的数据目录 /data/db)
+
+```js
+Rain-Pro:Desktop rain$ mongod
+```
+
+> 4. 找到存储mongod命令的目录, 运行mongod
+存储mongod命令的目录是一个压缩包, 目前还不知道这种方法如何运行
+
+> 5. **常用方法**: 指定一个数据目录, ./db是指定的数据目录路径, --dbpath 是mongodb的命令参数.
+```js
+Rain-Pro:Desktop rain$ mongod --dbpath ./db
+```
+
+> 数据目录就是存储数据库的地方.
 
 
 
+整体运行: 
+```js
+
+Rain-Pro:Desktop rain$ sudo mkdir -p /data/db  1. 创建默认目录(在系统的根目录下)
+Rain-Pro:Desktop rain$ sudo chown -R `id -u` /data/db  2. 更改目录权限
+Rain-Pro:Desktop rain$ mongod  3. 运行MongoDB(使用默认的数据目录 /data/db)
+2017-10-18T19:44:56.288+0800 I CONTROL  [initandlisten] MongoDB starting : pid=65615 port=27017 dbpath=/data/db 64-bit host=Rain-Pro.local
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] db version v3.4.9
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] git version: 876ebee8c7dd0e2d992f36a848ff4dc50ee6603e
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] OpenSSL version: OpenSSL 1.0.2l  25 May 2017
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] allocator: system
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] modules: none
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] build environment:
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten]     distarch: x86_64
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten]     target_arch: x86_64
+2017-10-18T19:44:56.289+0800 I CONTROL  [initandlisten] options: {}
+2017-10-18T19:44:56.289+0800 I STORAGE  [initandlisten] wiredtiger_open config: create,cache_size=3584M,session_max=20000,eviction=(threads_min=4,threads_max=4),config_base=false,statistics=(fast),log=(enabled=true,archive=true,path=journal,compressor=snappy),file_manager=(close_idle_time=100000),checkpoint=(wait=60,log_size=2GB),statistics_log=(wait=0),
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] 
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] ** WARNING: Access control is not enabled for the database.
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] **          Read and write access to data and configuration is unrestricted.
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] 
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] 
+2017-10-18T19:44:56.669+0800 I CONTROL  [initandlisten] ** WARNING: soft rlimits too low. Number of files is 256, should be at least 1000
+2017-10-18T19:44:56.809+0800 I FTDC     [initandlisten] Initializing full-time diagnostic data capture with directory '/data/db/diagnostic.data'
+2017-10-18T19:44:56.932+0800 I INDEX    [initandlisten] build index on: admin.system.version properties: { v: 2, key: { version: 1 }, name: "incompatible_with_version_32", ns: "admin.system.version" }
+2017-10-18T19:44:56.932+0800 I INDEX    [initandlisten] 	 building index using bulk method; build may temporarily use up to 500 megabytes of RAM
+2017-10-18T19:44:56.946+0800 I INDEX    [initandlisten] build index done.  scanned 0 total records. 0 secs
+2017-10-18T19:44:56.947+0800 I COMMAND  [initandlisten] setting featureCompatibilityVersion to 3.4
+2017-10-18T19:44:56.947+0800 I NETWORK  [thread1] waiting for connections on port 27017  ***MongoDB的端口号是27107***
 
 ```
-mkdir -p
+
+
+
+
+> mkdir -p 什么意思
+
 参数P代表parents，表示递归创建目录。
+
 列如：
+
 如果要创建目录A并创建目录A的子目录B，没有用-p的情况下是mkdir 2次
+
 如果用-p 可以直接创建2个目录 mkdir -p 目录A/子目录B就可以。
+
+不写会报错
 ```
+Rain-Pro:Desktop rain$ mkdir ./data/db
+mkdir: ./data: No such file or directory
+```
+
+
+> ```chown -R `id -u` /data/db```  什么意思
+
+> http://www.it1352.com/535712.html
+
+
+
+
+***
 
 
 ## 视频
