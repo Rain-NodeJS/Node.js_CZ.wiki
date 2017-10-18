@@ -3,6 +3,8 @@
 
 ## 安装MongoDB
 
+[MongoDB官网教程](https://docs.mongodb.com/getting-started/shell/tutorial/install-mongodb-on-os-x/)
+
 ``` java
 Rain-Pro:~ rain$ brew install mongodb 安装命令
 ==> Installing dependencies for mongodb: openssl
@@ -44,9 +46,30 @@ Or, if you don't want/need a background service you can just run:
 🍺  /usr/local/Cellar/mongodb/3.4.9: 19 files, 284.9MB
 Rain-Pro:~ rain$ 
 
+```
+
+> 如果已经安装过MongoDB, 使用命令更新 `brew upgrade mongodb`, 确保mongodb是最新版本.
+
+```js
+Rain-Pro:~ rain$ brew upgrade mongodb
+Error: mongodb 3.4.9 already installed 因为安装的mongodb已经是最新版本了.
+Rain-Pro:~ rain$ 
 
 ```
 
+## 运行MongoDB
+
+
+
+
+
+```
+mkdir -p
+参数P代表parents，表示递归创建目录。
+列如：
+如果要创建目录A并创建目录A的子目录B，没有用-p的情况下是mkdir 2次
+如果用-p 可以直接创建2个目录 mkdir -p 目录A/子目录B就可以。
+```
 
 
 ## 视频
