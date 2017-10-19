@@ -64,12 +64,12 @@ admin  0.000GB
 local  0.000GB
 ```
 
-#### 在数据库中创建新的集合  `db.新集合名称`
+#### 查看(新建)数据库中的集合
 
 ```js
 > db
 > rainDB
-> db.student.insertOne({'name': 'xiaoming', 'age': 12, 'sex': 'nan'});   // student是新集合名称
+> db.student.insertOne({'name': 'xiaoming', 'age': 12, 'sex': 'nan'});   // student是新集合名称, 创建的同时, 在集合中新建文档. 
 {
 	"acknowledged" : true,
 	"insertedId" : ObjectId("59e74b161886090fb97ebbff")
