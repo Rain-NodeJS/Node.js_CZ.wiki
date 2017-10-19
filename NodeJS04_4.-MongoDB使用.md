@@ -26,13 +26,13 @@ Server has startup warnings:
 
 ## MongoDB 常用命令
 
-#### 显示正在使用的数据库中的集合 `db`
+#### 显示正在使用的数据库 `db`
 ```js  
 > db   显示正在使用的数据库
 test   test 是默认使用的数据库
 ```
 
-#### 显示可用数据库的集合列表 `show dbs`
+#### 显示可用数据库列表 `show dbs`
 
 ```js
 > show dbs
@@ -42,36 +42,19 @@ local  0.000GB
 
 ```
 
-#### 在数据库中切换(或新建)的集合  `use 集合名称`
+#### 切换(或新建)数据库中  `use 数据库名称`
 
-> 如果 use 一个不存在的集合就是创建一个新的集合
+> 如果 use 一个不存在的数据库就是创建一个新的数据库
 
 ```
-> use rainDB 在数据库中创建新的集合 rainDB
+> use rainDB  创建新的数据库 rainDB
 switched to db rainDB
 > show dbs 此时是不会显示新创建的集合 rainDB, 因为集合中没有文档, 所以并没有真正创建
 admin  0.000GB
 local  0.000GB
 ```
 
-```js
-> use rainDB
-switched to db rainDB
-> db.rainDB.insertOne({x: 1})  // 向集合中插入文档
-{
-	"acknowledged" : true,
-	"insertedId" : ObjectId("59e747fd1886090fb97ebbfd")
-}
-> show dbs   //此时才会显示rainDB
-admin   0.000GB
-local   0.000GB
-rainDB  0.000GB
-> 
-
-
-```
-
-> db.新集合名称 也可以创建集合
+#### 在数据库中创建新的集合  `db.新集合名称`
 
 ```js
 
@@ -80,26 +63,13 @@ rainDB  0.000GB
 	"acknowledged" : true,
 	"insertedId" : ObjectId("59e74b161886090fb97ebbff")
 }
-> show dbs
-admin    0.000GB
-local    0.000GB
-rainDB   0.000GB
-student  0.000GB
-> 
-
 
 ```
-
-> 注意: 无论哪种新建集合的方式, 如果集合中没有文档, 那么这个集合就没有真正被创建.
-
->  在新创建集合之后需要新建或插入一个文档, 这样集合才能真正创建
-
 > `db.collection.insert()`   在集合中创建一个新的文档(其实相当于在数据库的表中创建新的一行数据)
 
 > `db.collection.insertOne()`  在集合中插入一个新的文档.
 
-
-#### 查看数据库 
+#### 查看集合中的文档 
 
 ```js
 > db.student.find()
@@ -130,39 +100,32 @@ student  0.000GB
 
 ```
 
+整体
 
-## 测试
+```js
 
-```
-> show dbs
+> show dbs      // 显示所有可用的数据库
+admin  0.000GB
+local  0.000GB
+test   0.000GB
+> use student   // 创建并切换到 student数据库
+switched to db student
+> show dbs      // 显示当前所用可用的数据库, 发现并没有student数据库, 因为student数据库中还没有创建任何数据
+admin  0.000GB
+local  0.000GB
+test   0.000GB
+> db            // 显示当前数据库 是 student 数据库
+student
+> db.university.insert({name: 'Tom', age: 21, sex: 'man'})   // 在 student 的数据库 中创建一个新的集合, 集合名称是university, 并
+                                                                在集合中创建一个新文档(文档就是JSON数据)
+WriteResult({ "nInserted" : 1 })
+> db.university.find()   // 查询 university 集合中的文档
+{ "_id" : ObjectId("59e7fed40990d13d855aa05e"), "name" : "Tom", "age" : 21, "sex" : "man" }
+> show dbs      // 此时, student数据库在当前可用数据库的列表中.    
 admin    0.000GB
 local    0.000GB
-rainDB   0.000GB
 student  0.000GB
-> db.student.find()  // 现在是在test集合下,  查找不到student集合下的文档
-> use student        // 转入student集合下
-switched to db student
-> db.student.find()  // 可以找到 student集合下的文档
-{ "_id" : ObjectId("59e74b161886090fb97ebbff"), "name" : "xiaoming", "age" : 12, "sex" : "nan" }
-{ "_id" : ObjectId("59e74d081886090fb97ebc00"), "x" : 1 }
-{ "_id" : ObjectId("59e755f32e9ed5f153355f6e"), "name" : "Tom" }
-> use test           // 再次切换到test集合下
-switched to db test
-> db.student.insert({num: '123'})  // 在student的集合里创建一个新的文档.
-WriteResult({ "nInserted" : 1 })
-> db.student.find()  // 只能找到在test集合里创建的文档 
-{ "_id" : ObjectId("59e7568a6846aff972efe08e"), "num" : "123" }
-> 
-> use student        // 切换到student集合
-switched to db student
-> db.student.find()  // 找不到在test集合下 在student集合里创建的文档. 
-{ "_id" : ObjectId("59e74b161886090fb97ebbff"), "name" : "xiaoming", "age" : 12, "sex" : "nan" }
-{ "_id" : ObjectId("59e74d081886090fb97ebc00"), "x" : 1 }
-{ "_id" : ObjectId("59e755f32e9ed5f153355f6e"), "name" : "Tom" }
-> use test
-switched to db test
-> db.student.find()
-{ "_id" : ObjectId("59e7568a6846aff972efe08e"), "num" : "123" }
+test     0.000GB
 > 
 
 
@@ -204,7 +167,6 @@ switched to db test
 如果想新建数据库，也是use。use一个不存在的，就是新建。
 
 查看当前所在数据库 `db`
-
 
 
 
