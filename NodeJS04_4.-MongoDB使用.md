@@ -9,10 +9,13 @@ Rain-Pro:Desktop rain$ mongod --dbpath ./db
 
 ## 进入MongoDB数据库操作界面
 > 另开启一个终端(B终端), 运行命令
+
+> 注意: 要保持MongoDB进程一直开启(A终端中的进程不能关闭).
+
 ```js
 Rain-Pro:~ rain$ mongo
 ```
-> 注意: 要保持MongoDB进程一直开启(A终端中的进程不能关闭).
+
 
 运行命令之后: 
 
@@ -173,7 +176,6 @@ test     0.000GB
 如果想新建数据库，也是use。use一个不存在的，就是新建。
 
 查看当前所在数据库 `db`
-
 
 
 
