@@ -1,11 +1,18 @@
 [MongoDB官网教程](https://docs.mongodb.com/manual/mongo/#exit-the-shell)
 
-## 使用数据库(进入数据库操作界面)
+## 运行MongoDB
 
+> 开启终端(A终端), 运行命令
+```js
+Rain-Pro:Desktop rain$ mongod --dbpath ./db
+```
+
+## 进入MongoDB数据库操作界面
+> 另开启一个终端(B终端), 运行命令
 ```js
 Rain-Pro:~ rain$ mongo
 ```
-> 注意: 要保持MongoDB进程一直开启. 就是 一定要保持，开机这个终端不能动了，不能关，不能ctrl+c。
+> 注意: 要保持MongoDB进程一直开启(A终端中的进程不能关闭).
 
 运行命令之后: 
 
@@ -42,14 +49,14 @@ local  0.000GB
 
 ```
 
-#### 切换(或新建)数据库中  `use 数据库名称`
+#### 切换(或新建)数据库  `use 数据库名称`
 
 > 如果 use 一个不存在的数据库就是创建一个新的数据库
 
 ```
 > use rainDB  创建新的数据库 rainDB
 switched to db rainDB
-> show dbs 此时是不会显示新创建的集合 rainDB, 因为集合中没有文档, 所以并没有真正创建
+> show dbs 此时是不会显示新创建的数据库 rainDB, 因为集合中没有文档, 所以并没有真正创建
 admin  0.000GB
 local  0.000GB
 ```
@@ -57,8 +64,9 @@ local  0.000GB
 #### 在数据库中创建新的集合  `db.新集合名称`
 
 ```js
-
-> db.student.insertOne({'name': 'xiaoming', 'age': 12, 'sex': 'nan'});
+> db
+> rainDB
+> db.student.insertOne({'name': 'xiaoming', 'age': 12, 'sex': 'nan'});   // student是新集合名称
 {
 	"acknowledged" : true,
 	"insertedId" : ObjectId("59e74b161886090fb97ebbff")
@@ -84,7 +92,6 @@ admin     0.000GB
 local     0.000GB
 rainDB    0.000GB
 rainTest  0.000GB
-student   0.000GB
 > use rainTest
 switched to db rainTest
 > db
@@ -95,12 +102,11 @@ rainTest
 admin    0.000GB
 local    0.000GB
 rainDB   0.000GB
-student  0.000GB
 > 
 
 ```
 
-整体
+#### 整体
 
 ```js
 
@@ -167,7 +173,6 @@ test     0.000GB
 如果想新建数据库，也是use。use一个不存在的，就是新建。
 
 查看当前所在数据库 `db`
-
 
 
 
