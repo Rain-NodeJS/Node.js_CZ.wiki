@@ -8,5 +8,5 @@
 ## NodeJS04_数据库
 1. [传统数据库技术](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_1.-传统数据库技术)
 2. [NoSQL](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_2.-NoSQL)
-3. 
+3. [MongoDB安装](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_3.-MongoDB安装)
 4. [MongoDB使用](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_4.-MongoDB使用)
