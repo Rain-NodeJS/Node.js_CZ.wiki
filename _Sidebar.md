@@ -12,4 +12,4 @@
 4. [MongoDB使用](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS04_4.-MongoDB使用)
 
 ## NodeJS05_在NODE.js中使用MongoDB
-1. [](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS05_1.-Node.js连接MongoDB)
+1. [Node.js连接MongoDB](https://github.com/Rain-NodeJS/Node.js_CZ/wiki/NodeJS05_1.-Node.js连接MongoDB)
